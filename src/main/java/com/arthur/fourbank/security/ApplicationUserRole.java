@@ -1,15 +1,16 @@
 package com.arthur.fourbank.security;
 
-import com.google.common.collect.Sets;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
+import java.util.EnumSet;
 import java.util.Set;
 import java.util.stream.Collectors;
 
 public enum ApplicationUserRole {
-    NORMAL(Sets.newHashSet(ApplicationUserPermition.NORMAL_READ, ApplicationUserPermition.NORMAL_WRITE)),
-    EMPRESA(Sets.newHashSet(ApplicationUserPermition.EMPRESA_READ, ApplicationUserPermition.EMPRESA_WRITE)),
-    ADMIN(Sets.newHashSet(ApplicationUserPermition.NORMAL_READ, ApplicationUserPermition.NORMAL_WRITE, ApplicationUserPermition.EMPRESA_READ, ApplicationUserPermition.EMPRESA_WRITE));
+    NORMAL(EnumSet.of(ApplicationUserPermition.NORMAL_READ, ApplicationUserPermition.NORMAL_WRITE)),
+    EMPRESA(EnumSet.of(ApplicationUserPermition.EMPRESA_READ, ApplicationUserPermition.EMPRESA_WRITE)),
+    ADMIN(EnumSet.of(ApplicationUserPermition.NORMAL_READ, ApplicationUserPermition.NORMAL_WRITE,
+            ApplicationUserPermition.EMPRESA_READ, ApplicationUserPermition.EMPRESA_WRITE));
 
     private final Set<ApplicationUserPermition> permissions;
 
