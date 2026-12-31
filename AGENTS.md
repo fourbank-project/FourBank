@@ -28,3 +28,11 @@ Antes de implementar ou abrir Pull Requests neste repositório, verifique sempre
 <!-- development-hq:end -->
 
 <!-- Instruções específicas deste repositório podem ser adicionadas abaixo desta linha sem serem sobrescritas pelo sync de governança. -->
+
+## FourBank
+
+O perfil padrão `db` usa PostgreSQL. Para conferir a inicialização com H2 em memória, use `sh mvnw -Dspring.profiles.active=test test`. O perfil fica em `src/main/resources/application-test.properties`.
+
+Uma troca do driver em `pom.xml` pede uma segunda prova com PostgreSQL descartável. Transfira entre duas contas fictícias, recarregue os saldos do banco e repita com um destino ausente. Compare os dois saldos antes e depois da recusa.
+
+**Alcance e reversão** — a persistência atende aos fluxos de transferência e Pix. Voltar a versão do driver recupera a configuração anterior. Para repetir a prova com os mesmos saldos, restaure também os dados iniciais da base de teste.
